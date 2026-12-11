@@ -222,8 +222,8 @@ body {
 .sensitivity-control {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
+  gap: 6px;
+  padding: 5px 10px;
   border-radius: 999px;
   font-size: 0.78rem;
   font-weight: 600;
@@ -231,9 +231,56 @@ body {
 }
 
 .sensitivity-control input[type='range'] {
-  width: 78px;
+  width: 72px;
   accent-color: var(--accent-sun);
   cursor: pointer;
+}
+
+.sens-value {
+  min-width: 34px;
+  text-align: right;
+  color: var(--accent-sun);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-step-btn,
+.step-btn {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.mini-step-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.step-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.mini-step-btn:hover,
+.step-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.mini-step-btn:active,
+.step-btn:active {
+  transform: scale(0.92);
 }
 
 .icon-btn {
@@ -398,6 +445,55 @@ body {
   color: var(--text-muted);
 }
 
+/* ---------- Overlay Sensitivity Panel ---------- */
+.sensitivity-panel {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  padding: 12px 16px;
+  margin: 14px 0 18px;
+  text-align: left;
+}
+
+.sensitivity-panel.compact {
+  margin: 8px 0 18px;
+}
+
+.sensitivity-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.sens-badge {
+  color: var(--accent-sun);
+  font-variant-numeric: tabular-nums;
+}
+
+.sensitivity-panel-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sensitivity-panel-row input[type='range'] {
+  flex: 1;
+  accent-color: var(--accent-sun);
+  cursor: pointer;
+}
+
+.sensitivity-scale-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
 .error-banner {
   background: rgba(244, 63, 94, 0.18);
   border: 1px solid rgba(251, 113, 133, 0.45);
@@ -524,7 +620,7 @@ kbd {
   }
 
   .biome-badge,
-  .sensitivity-control span {
+  .sensitivity-control .sens-title {
     display: none;
   }
 

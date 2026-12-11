@@ -51,7 +51,7 @@ export class MicController {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     const audioCtx = new AudioCtx({ latencyHint: 'interactive' });
     if (audioCtx.state === 'suspended') {
-      audioCtx.resume().catch(() => {});
+      audioCtx.resume().catch(() => { });
     }
 
     let stream;
@@ -120,7 +120,7 @@ export class MicController {
   }
 
   setSensitivity(value) {
-    this.sensitivity = Math.max(0.5, Math.min(4.0, Number(value) || 2.0));
+    this.sensitivity = Math.max(0.4, Math.min(5.0, Number(value) || 2.0));
   }
 
   _readEnergy() {

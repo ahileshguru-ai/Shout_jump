@@ -23,7 +23,10 @@ const meterFill = document.getElementById('meterFill');
 const meterThreshold = document.getElementById('meterThreshold');
 const micLevelText = document.getElementById('micLevelText');
 
-const sensitivitySlider = document.getElementById('sensitivitySlider');
+const sensitivitySliders = document.querySelectorAll('[data-sensitivity-slider]');
+const sensStepButtons = document.querySelectorAll('[data-sens-step]');
+const sensReadouts = document.querySelectorAll('[data-sens-readout]');
+const sensBadges = document.querySelectorAll('[data-sens-badge]');
 const calibrateBtn = document.getElementById('calibrateBtn');
 const sfxToggleBtn = document.getElementById('sfxToggleBtn');
 const pauseBtn = document.getElementById('pauseBtn');
@@ -149,9 +152,46 @@ keyboardModeBtn.addEventListener('click', () => {
   showPlayState('key');
 });
 
-sensitivitySlider.addEventListener('input', (e) => {
-  mic.setSensitivity(e.target.value);
-});
+const SENSITIVITY_KEY = 'super_echo_run_mic_sens_v1';
+
+function describeSensitivity(val) {
+  if (val < 1.2) return 'Loud Sound Needed';
+  if (val <= 2.4) return 'Balanced';
+  if (val <= 3.6) return 'Sensitive';
+  return 'Soft Voice Ready';
+}
+
+function applySensitivity(rawVal) {
+  const clamped = Math.round(Math.max(0.4, Math.min(5.0, Number(rawVal) || 2.0)) * 10) / 10;
+  mic.setSensitivity(clamped);
+  localStorage.setItem(SENSITIVITY_KEY, String(clamped));
+
+  const label = `${clamped.toFixed(1)}x`;
+  for (const slider of sensitivitySliders) {
+    slider.value = String(clamped);
+  }
+  for (const out of sensReadouts) {
+    out.textContent = label;
+  }
+  for (const badge of sensBadges) {
+    badge.textContent = `${label} • ${describeSensitivity(clamped)}`;
+  }
+}
+
+applySensitivity(localStorage.getItem(SENSITIVITY_KEY) || 2.0);
+
+for (const slider of sensitivitySliders) {
+  slider.addEventListener('input', (e) => {
+    applySensitivity(e.target.value);
+  });
+}
+
+for (const btn of sensStepButtons) {
+  btn.addEventListener('click', () => {
+    const delta = Number(btn.dataset.sensStep || 0);
+    applySensitivity(mic.sensitivity + delta);
+  });
+}
 
 calibrateBtn.addEventListener('click', () => {
   if (mic.isReady) {
@@ -195,6 +235,15 @@ switchInputBtn.addEventListener('click', () => {
 });
 
 window.addEventListener('keydown', (e) => {
+  if (e.code === 'Minus' || e.code === 'BracketLeft') {
+    applySensitivity(mic.sensitivity - 0.3);
+    return;
+  }
+  if (e.code === 'Equal' || e.code === 'BracketRight') {
+    applySensitivity(mic.sensitivity + 0.3);
+    return;
+  }
+
   if (e.code === 'KeyP' || e.code === 'Escape') {
     if (game.mode === 'playing') {
       game.pause();
